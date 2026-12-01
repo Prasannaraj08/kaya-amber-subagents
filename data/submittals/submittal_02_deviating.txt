@@ -1,0 +1,11 @@
+SUBMITTAL DATA SHEET - VOLT-CORP SWITCHGEAR
+PRODUCT: Series-V Commercial Distribution Board
+PROJECT: Data Center Alpha
+
+TECHNICAL DETAILS:
+- Nominal Voltage: 480Y/277V, 3-phase, 4-wire.
+- Main Bus Ampacity: 4000 Amperes.
+- Short-Circuit Rating: 65 kAIC symmetrical at 480V.
+- Enclosure Construction: NEMA 1 indoor painted steel enclosure with gasketed front doors.
+- Bus Material: High-strength aluminum tin-plated busing with bolted connections.
+- Neutral: 100% rated aluminum neutral bus.

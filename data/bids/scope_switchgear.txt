@@ -1,0 +1,9 @@
+MASTER SCOPE OF WORK - PACKAGE 26-01: 480V SWITCHGEAR & INSTALLATION
+PROJECT: Data Center Alpha
+
+REQUIRED INCLUSIONS:
+1. Main 4000A 480V Switchboard Supply & Delivery (FOB Jobsite)
+2. Offloading & Crane Rigging to Electrical Room Pad
+3. Seismic Bracing & Anchorage Hardware (OSHPD / IBC)
+4. NETA Third-Party Acceptance Testing & Commissioning
+5. Feeder Conduit & Cabling Rough-In (1,200 LF specified)

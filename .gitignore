@@ -1,0 +1,14 @@
+# Environments & Secrets
+.env
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Runtime logs & temp eval outputs
+runs/
+eval/tmp/

@@ -1,0 +1,5 @@
+activity_id,equipment_name,required_on_site_date,critical_path,baseline_float_days
+ACT-101,4000A 480V Main Switchboard,2027-05-15,True,0
+ACT-102,2500 kVA Substation Transformer,2027-05-01,True,0
+ACT-103,500-Ton Centrifugal Water Chiller,2027-06-15,False,14
+ACT-104,2000 kW Standby Diesel Generator,2027-07-01,False,21

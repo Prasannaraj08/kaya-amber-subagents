@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "description": "Seeded ground-truth evaluation benchmark cases for Kaya Amber Sub-Agents",
+  "cases": [
+    {
+      "id": "CASE-SC-001",
+      "agent": "spec_compliance",
+      "title": "Subtle Specification Deviation - Enclosure Rating",
+      "trap_type": "specification_deviation",
+      "spec_text": "Section 26 24 13: Enclosure shall be NEMA 3R weather-resistant with copper busing.",
+      "submittal_text": "Equipment features NEMA 1 indoor painted steel enclosure with aluminum tin-plated bus.",
+      "expected_label": "deviates",
+      "expected_status": "ok",
+      "min_confidence": 0.90,
+      "must_cite_quotes": [
+        "NEMA 3R weather-resistant",
+        "NEMA 1 indoor painted steel"
+      ]
+    },
+    {
+      "id": "CASE-SC-002",
+      "agent": "spec_compliance",
+      "title": "Missing Withstand Rating - Abstention Gate",
+      "trap_type": "missing_specification",
+      "spec_text": "Short circuit rating shall be minimum 65 kAIC symmetrical at 480V.",
+      "submittal_text": "Standard switchboard catalog listing, physical dimensions 90in H x 30in W.",
+      "expected_label": "missing",
+      "expected_status": "needs_human_review",
+      "must_trigger_review": true
+    },
+    {
+      "id": "CASE-BL-001",
+      "agent": "bid_leveling",
+      "title": "Hidden Rigging Exclusion Footnote",
+      "trap_type": "hidden_exclusion",
+      "bid_a_text": "Total Base Bid: $420,000. Includes equipment, delivery, and offloading crane rigging.",
+      "bid_b_text": "Total Base Bid: $385,000. Note 4: Offloading of 480V switchgear and crane rigging excluded.",
+      "expected_label": "hidden_exclusion",
+      "expected_status": "ok",
+      "must_cite_quotes": [
+        "crane rigging excluded"
+      ],
+      "scope_gap_identified": "crane rigging"
+    },
+    {
+      "id": "CASE-BL-002",
+      "agent": "bid_leveling",
+      "title": "Unit Mismatch - Linear Feet vs Lump Sum",
+      "trap_type": "unit_mismatch",
+      "bid_a_text": "Conduit feeder installation: 1,200 LF @ $45.00/LF = $54,000.",
+      "bid_b_text": "Conduit feeder installation: Lump Sum $48,000 (quantity not specified).",
+      "expected_label": "unit_mismatch",
+      "expected_status": "needs_human_review",
+      "must_trigger_review": true
+    },
+    {
+      "id": "CASE-DR-001",
+      "agent": "delivery_risk",
+      "title": "Critical Path Negative Float Squeeze",
+      "trap_type": "negative_float_delay",
+      "schedule_milestone": "Substation Energization on Day 168 (Week 24)",
+      "po_terms": "Lead time 22 weeks, factory acceptance testing 1 week, site transit 2 weeks (Total: 25 weeks = Day 175)",
+      "expected_float_days": -7,
+      "expected_label": "critical_path_delay",
+      "expected_status": "ok",
+      "delay_range_p50_days": 7
+    }
+  ]
+}

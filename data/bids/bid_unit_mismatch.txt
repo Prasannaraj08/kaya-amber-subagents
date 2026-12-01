@@ -1,0 +1,10 @@
+PROPOSAL: METRO WIRE & POWER
+PACKAGE: 480V Switchgear & Feeder Conduit
+
+LINE ITEMS:
+- Main 4000A Switchboard Supply: $285,000 (LS)
+- Offloading & Crane Rigging: $34,000 (LS)
+- Seismic Bracing: $18,000 (LS)
+- NETA Testing: $27,000 (LS)
+- Conduit feeder installation: Lump Sum $48,000 (quantity not specified).
+TOTAL BASE BID: $412,000

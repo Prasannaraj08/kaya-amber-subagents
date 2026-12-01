@@ -1,0 +1,8 @@
+SECTION 23 64 16 - CENTRIFUGAL WATER CHILLERS
+PART 2 - PRODUCTS
+2.1 EQUIPMENT SPECIFICATION:
+A. Cooling Capacity: 500 Tons nominal cooling capacity at AHRI conditions.
+B. Efficiency: Maximum full-load efficiency shall not exceed 0.550 kW per Ton at AHRI standard rating conditions.
+C. Compressor Drive: Factory-mounted variable frequency drive (VFD) with active harmonic filter.
+D. Refrigerant: Low-GWP environmentally responsible refrigerant R-513A or R-1234ze.
+E. Evaporator Tubes: Internally and externally enhanced seamless copper tubes.

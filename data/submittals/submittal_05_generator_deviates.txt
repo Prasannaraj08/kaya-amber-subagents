@@ -1,0 +1,9 @@
+SUBMITTAL DATA - TITAN POWER SYSTEMS
+EQUIPMENT: Standby Diesel Generator Set Model TP-2000
+
+TECHNICAL SPECIFICATIONS:
+- Standby Rating: 2000 kW standby output, 480/277V, 3-phase, 0.8 power factor.
+- Environmental: EPA Tier 4 Final certified utilizing integrated SCR and DPF emissions system.
+- Acoustic Enclosure: Heavy-gauge aluminum Level 2 sound attenuated enclosure rated 73 dBA at 7 meters.
+- Fuel Storage: UL 142 listed double-wall sub-base fuel tank with capacity for 24 hours runtime at full load.
+- Excitation: Permanent magnet generator (PMG) standard.

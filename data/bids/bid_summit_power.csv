@@ -1,0 +1,6 @@
+vendor,line_item,quantity,unit,unit_price_usd,total_price_usd,notes
+Summit Power,Main 4000A Switchboard Supply,1,LS,290000,290000,FOB Jobsite included
+Summit Power,Offloading & Crane Rigging,1,LS,32000,32000,Crane and rigging crew included
+Summit Power,Seismic Bracing & Anchorage,1,LS,17000,17000,Seismic hardware included
+Summit Power,Feeder Conduit Installation,1200,LF,46.67,56004,1200 LF installed
+Summit Power,NETA Acceptance Testing,0,LS,0,0,EXCLUDED: NETA testing excluded by owner

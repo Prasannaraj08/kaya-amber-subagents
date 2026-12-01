@@ -1,0 +1,8 @@
+SUBMITTAL PACKAGE - POWERGUARD DYNAMICS
+SERIES: Quantum-1000 High-Efficiency Online UPS
+
+SPECIFICATION SUMMARY:
+- Continuous Power: 1000 kVA / 1000 kW unity power factor output.
+- Energy Storage: Sealed valve-regulated lead-acid (VRLA) flame-retardant battery cabinets.
+- Autonomy Duration: Engineered battery string delivers 8 minutes backup time at full 1000 kW capacity.
+- Operational Efficiency: 96.8% online double-conversion efficiency across operating range.

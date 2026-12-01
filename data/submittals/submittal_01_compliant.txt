@@ -1,0 +1,11 @@
+SUBMITTAL DATA SHEET - EATON POWER DISTRIBUTION
+PRODUCT: Pow-R-Line C Low Voltage Switchboard
+PROJECT: Mission Critical Data Center Alpha
+
+TECHNICAL SPECIFICATION COMPLIANCE:
+- Nominal Voltage: 480Y/277V, 3-phase, 4-wire system.
+- Main Bus Rating: 4000 Amperes continuous copper bus.
+- Short-Circuit Rating: Tested and labeled at 65 kAIC symmetrical at 480V.
+- Enclosure Construction: NEMA 3R weather-resistant outdoor construction with internal space heaters and thermostat controls.
+- Bus Material: 100% electrical grade copper busing with silver-plated contact surfaces throughout all joints.
+- Ground & Neutral: Full length copper ground bus and 100% rated copper neutral bus included.

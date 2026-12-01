@@ -1,0 +1,5 @@
+po_id,vendor,item_description,expected_delivery_date,lead_time_weeks,risk_factor_notes
+PO-901,Volt-Corp Electrical,4000A 480V Switchboard Package,2027-05-29,26,Submittal revision delayed busbar fabrication by 2 weeks
+PO-902,Phoenix Transformer,2500 kVA Liquid Substation Transformer,2027-05-05,24,Factory acceptance testing queued behind utility backlog
+PO-903,Arctic Climate Systems,500-Ton Water-Cooled Chiller,2027-06-10,18,On track with standard freight transit
+PO-904,SpareParts Co,Unmatched Spare Breaker Kit,2027-08-01,10,Spare parts order not linked to milestone

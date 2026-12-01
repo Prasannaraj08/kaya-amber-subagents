@@ -1,0 +1,8 @@
+SECTION 26 32 13 - ENGINE GENERATORS
+PART 2 - PRODUCTS
+2.1 GENERATOR SET:
+A. Output Rating: 2000 kW, 2500 kVA standby rating, 480/277 Volts, 60 Hz.
+B. Emissions: EPA Tier 4 Final certified without requiring external credits.
+C. Sound Attenuation: Weather-protective Level 2 sound attenuated enclosure, maximum 75 dBA at 7 meters.
+D. Fuel Storage: UL 142 double-wall sub-base fuel tank providing minimum 48 hours continuous runtime at 100% load.
+E. Alternator: Permanent magnet excitation (PMG) with digital voltage regulator.

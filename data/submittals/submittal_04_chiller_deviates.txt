@@ -1,0 +1,10 @@
+SUBMITTAL DATA SHEET - ARCTIC CLIMATE SYSTEMS
+MODEL: AC-WC-500 Water-Cooled Centrifugal Chiller
+
+PERFORMANCE CHARACTERISTICS:
+- Nominal Capacity: 500 Tons cooling output at 44F leaving chilled water.
+- Full Load Power: 0.620 kW per Ton at standard AHRI conditions.
+- Compressor Starter: Solid state soft starter (across-the-line option available).
+- Refrigerant: Eco-friendly R-513A factory charged.
+- Heat Exchanger Tubing: Premium copper tubing mechanically expanded into carbon steel tube sheets.
+- Note on Variable Speed: VFD variable frequency drive option is not included in base model.

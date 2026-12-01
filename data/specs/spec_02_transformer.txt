@@ -1,0 +1,9 @@
+SECTION 26 12 19 - MEDIUM-VOLTAGE TRANSFORMERS
+PART 2 - PRODUCTS
+2.1 LIQUID-FILLED SUBSTATION TRANSFORMER:
+A. Capacity Rating: 2500 kVA base rating with 65 deg C temperature rise.
+B. Primary Voltage: 13,800 Volts Delta, 3-phase, 60 Hz.
+C. Secondary Voltage: 480Y/277 Volts Wye.
+D. Winding Material: 100% electrolytic copper windings for both primary and secondary coils.
+E. Dielectric Fluid: Less-flammable bio-based natural ester fluid (FR3) with FM Global approval.
+F. Sound Level: Maximum 58 dBA per NEMA TR 1.

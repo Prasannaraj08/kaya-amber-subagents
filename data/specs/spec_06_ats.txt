@@ -1,0 +1,7 @@
+SECTION 26 36 23 - AUTOMATIC TRANSFER SWITCHES
+PART 2 - PRODUCTS
+2.1 AUTOMATIC TRANSFER SWITCH:
+A. Current Rating: 4000 Amperes continuous rating, 480 Volts, 4-pole with switched neutral.
+B. Transition Type: Open transition with dual drawout bypass-isolation design.
+C. Withstand Rating: Minimum 100 kAIC 3-cycle short-circuit withstand and closing rating (WCR).
+D. Microprocessor Controller: Programmable microprocessor controller with Modbus TCP/IP communications and color touchscreen.

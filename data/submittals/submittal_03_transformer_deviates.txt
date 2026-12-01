@@ -1,0 +1,11 @@
+SUBMITTAL SPECIFICATION - PHOENIX TRANSFORMER CORP
+EQUIPMENT: Substation Liquid Unit
+MODEL: PT-2000-M
+
+RATINGS AND MATERIALS:
+- Base Rating: 2000 kVA base rating with 65 deg C rise.
+- High Voltage: 13,800 Volts Delta.
+- Low Voltage: 480Y/277 Volts Wye.
+- Windings: High conductivity aluminum winding coils for primary and secondary.
+- Insulating Fluid: Standard mineral oil dielectric fluid complying with ASTM D3487 Type II.
+- Sound Level: 57 dBA standard operation.

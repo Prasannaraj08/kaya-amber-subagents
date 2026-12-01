@@ -1,0 +1,8 @@
+SUBMITTAL SUBMISSION - ASCO POWER TECHNOLOGIES
+SERIES: 7000 Series Bypass-Isolation Transfer Switch
+
+DATA SUMMARY:
+- Continuous Ampacity: 4000 Amps continuous rated, 480V, 4-pole switched neutral configuration.
+- Mechanism: Open transition transfer mechanism with two-way bypass isolation drawout design.
+- Withstand Label: UL 1008 labeled 100 kAIC 3-cycle short-circuit withstand and closing rating (WCR).
+- Control Unit: Group 5 controller with native Modbus TCP/IP communications and 7-inch industrial touchscreen display.

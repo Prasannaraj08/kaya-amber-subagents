@@ -1,0 +1,15 @@
+SECTION 26 24 13 - SWITCHBOARDS
+PART 1 - GENERAL
+1.1 SCOPE: Low voltage switchboards for mission-critical data center distribution.
+
+PART 2 - PRODUCTS
+2.1 RATINGS:
+A. System Voltage: 480Y/277 Volts, 3-phase, 4-wire, 60 Hertz.
+B. Main Bus Ampacity: 4000 Amperes continuous rating.
+C. Short-Circuit Withstand Rating: Minimum 65 kAIC symmetrical at 480V.
+
+2.2 CONSTRUCTION:
+A. Enclosure: NEMA 3R weather-resistant outdoor construction with anti-condensation space heaters.
+B. Bus Material: 100% electrical grade copper busing with silver-plated contact surfaces throughout.
+C. Neutral Bus: 100% rated copper neutral bus.
+D. Ground Bus: Copper ground bus extending the full length of the switchboard.

@@ -1,0 +1,7 @@
+SECTION 26 33 53 - STATIC UNINTERRUPTIBLE POWER SUPPLY
+PART 2 - PRODUCTS
+2.1 UNINTERRUPTIBLE POWER SUPPLY (UPS):
+A. Rating: 1000 kVA / 1000 kW continuous rating at unity power factor.
+B. Battery Technology: Lithium Iron Phosphate (LiFePO4 / LFP) battery system with integrated battery management system (BMS).
+C. Backup Duration: Minimum 15 minutes battery runtime at full 1000 kW rated load at end of battery design life.
+D. Efficiency: Minimum 96.5% double conversion efficiency from 25% to 100% load.
