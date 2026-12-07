@@ -56,3 +56,9 @@ make eval    # or: python run.py eval
 * [`docs/demo_video_script.md`](docs/demo_video_script.md) — 5-minute demo video script
 * [`docs/pitch_deck_outline.md`](docs/pitch_deck_outline.md) — 10-slide presentation outline
 * [`data/README.md`](data/README.md) — Synthetic dataset provenance disclosure
+
+---
+
+## Team & Contributors
+* **[Prasannaraj08](https://github.com/Prasannaraj08)**
+* **[24f2004663](https://github.com/24f2004663)**
