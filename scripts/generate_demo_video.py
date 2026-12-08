@@ -1,25 +1,27 @@
-"""Generate a crystal-clear 1080p MP4 Demo Video (no voiceover required)
+"""Generate a Senior-Designer-grade 1080p MP4 Demo Video (no voiceover required)
 for the Kaya AI Grand Challenge (Track 03: Vertical Agents).
 
-Walks through ONE concrete real-world Data Center 4000A Switchboard procurement
-example step-by-step using visual side-by-side cards, then proves it with the live
-Gemini 2.5 Flash terminal output and 34/34 test scorecard.
+Fixes & Design Upgrades:
+- Dynamic text-measured pill badges (`draw.textbbox`) -> zero text overflow
+- Automatic word-wrapping inside cards and terminal -> zero clipping
+- Consistent 8px grid alignment, generous padding, and crisp hierarchy
 """
 
+import textwrap
 from pathlib import Path
 
 import imageio.v2 as imageio
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1920, 1088  # Divisible by 16 for clean H.264 macroblocks
+W, H = 1920, 1088  # Divisible by 16 for H.264 compatibility
 FPS = 10
 
 # Inspo Dark-Mode Palette
 BG = (10, 15, 29)
 CARD = (17, 25, 44)
 CARD_ALT = (22, 33, 58)
-BORDER = (30, 41, 59)
+BORDER = (36, 49, 74)
 WHITE = (248, 250, 252)
 MUTED = (148, 163, 184)
 AMBER = (245, 158, 11)
@@ -43,26 +45,43 @@ def load_font(
     return ImageFont.load_default()
 
 
-FONT_H1 = load_font(50, bold=True)
-FONT_H2 = load_font(34, bold=True)
-FONT_H3 = load_font(28, bold=True)
-FONT_BODY = load_font(24)
-FONT_CAPTION = load_font(24, bold=True)
+FONT_H1 = load_font(48, bold=True)
+FONT_H2 = load_font(32, bold=True)
+FONT_BODY = load_font(23)
+FONT_CAPTION = load_font(22, bold=True)
+FONT_TAG = load_font(18, bold=True)
 FONT_MONO = load_font(20, mono=True)
 
 
 def base_frame(tag: str, title: str, caption: str) -> Image.Image:
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
+
+    # Top accent bar
     draw.rectangle([0, 0, W, 8], fill=AMBER)
 
-    draw.rounded_rectangle([70, 34, 520, 76], radius=8, fill=CARD_ALT, outline=CYAN, width=2)
-    draw.text((90, 41), tag.upper(), font=FONT_CAPTION, fill=CYAN)
-    draw.text((70, 92), title, font=FONT_H1, fill=WHITE)
+    # Dynamically sized pill tag using textbbox (zero overflow!)
+    tag_text = tag.upper()
+    bbox = draw.textbbox((0, 0), tag_text, font=FONT_TAG)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    px, py = 70, 34
+    pad_x, pad_y = 20, 10
+    draw.rounded_rectangle(
+        [px, py, px + tw + pad_x * 2, py + th + pad_y * 2],
+        radius=8,
+        fill=CARD_ALT,
+        outline=CYAN,
+        width=2,
+    )
+    draw.text((px + pad_x, py + pad_y - 2), tag_text, font=FONT_TAG, fill=CYAN)
 
+    # Slide Title
+    draw.text((70, py + th + pad_y * 2 + 16), title, font=FONT_H1, fill=WHITE)
+
+    # Bottom caption bar
     draw.rectangle([0, H - 84, W, H], fill=CARD)
     draw.line([(0, H - 84), (W, H - 84)], fill=BORDER, width=2)
-    draw.text((70, H - 56), caption, font=FONT_CAPTION, fill=AMBER)
+    draw.text((70, H - 55), caption, font=FONT_CAPTION, fill=AMBER)
     return img
 
 
@@ -78,15 +97,27 @@ def draw_card(
     accent: tuple[int, int, int],
 ) -> None:
     draw.rounded_rectangle([x1, y1, x2, y2], radius=16, fill=CARD, outline=BORDER, width=2)
-    draw.rectangle([x1 + 12, y1, x2 - 12, y1 + 6], fill=accent)
-    draw.text((x1 + 32, y1 + 26), badge.upper(), font=FONT_MONO, fill=accent)
-    draw.text((x1 + 32, y1 + 62), title, font=FONT_H2, fill=WHITE)
-    draw.line([(x1 + 32, y1 + 114), (x2 - 32, y1 + 114)], fill=BORDER, width=1)
+    draw.rectangle([x1 + 16, y1, x2 - 16, y1 + 6], fill=accent)
+
+    inner_x = x1 + 32
+    max_chars = max(24, (x2 - x1 - 64) // 12)
+
+    draw.text((inner_x, y1 + 28), badge.upper(), font=FONT_TAG, fill=accent)
+    draw.text((inner_x, y1 + 62), title, font=FONT_H2, fill=WHITE)
+    draw.line([(inner_x, y1 + 114), (x2 - 32, y1 + 114)], fill=BORDER, width=1)
 
     y = y1 + 138
     for text, color in lines:
-        draw.text((x1 + 32, y), text, font=FONT_BODY, fill=color)
-        y += 46
+        if not text:
+            y += 18
+            continue
+        wrapped = textwrap.wrap(text, width=max_chars) or [text]
+        for wline in wrapped:
+            if y + 36 > y2 - 20:
+                break
+            draw.text((inner_x, y), wline, font=FONT_BODY, fill=color)
+            y += 38
+        y += 6
 
 
 def paste_centered_image(
@@ -149,9 +180,7 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     writer = imageio.get_writer(str(out_path), fps=FPS, codec="libx264", quality=8)
 
-    # ------------------------------------------------------------------
-    # SCENE 1: TITLE + HERO MOCKUP (7s)
-    # ------------------------------------------------------------------
+    # SCENE 1: TITLE + HERO MOCKUP
     s1 = base_frame(
         "KAYA AI GRAND CHALLENGE  |  TRACK 03",
         "Amber Mission-Critical Procurement Suite",
@@ -160,9 +189,7 @@ def main() -> None:
     paste_centered_image(s1, "assets/amber_procurement_suite_hero.jpg", 180, 1500, 780)
     add_frames(writer, np.array(s1), 7.0)
 
-    # ------------------------------------------------------------------
-    # SCENE 2: REAL-WORLD SCENARIO SETUP (9s)
-    # ------------------------------------------------------------------
+    # SCENE 2: REAL-WORLD STORYBOARD
     s2 = base_frame(
         "REAL-WORLD EXAMPLE  |  DATA CENTER ALPHA",
         "Scenario: Buying a 4,000A Main Switchboard Package",
@@ -186,8 +213,7 @@ def main() -> None:
             ("  • Indoor NEMA 1 steel", RED),
             ("  • Aluminum busbars", RED),
             ("", WHITE),
-            ("Risk: Fails site inspection", AMBER),
-            ("months later -> weeks of delay!", AMBER),
+            ("Risk: Fails site inspection months later -> weeks of delay!", AMBER),
         ],
         GREEN,
     )
@@ -201,8 +227,7 @@ def main() -> None:
         "Which quote is truly cheapest?",
         [
             ("Volt-Corp Base: $385,000", AMBER),
-            ("  Trap! Note 4 excludes crane", RED),
-            ("  rigging (+$35k) & seismic (+$18k)", RED),
+            ("  Trap! Note 4 excludes crane rigging (+$35k) & seismic (+$18k)", RED),
             ("  -> True Cost: $438,000", WHITE),
             ("", WHITE),
             ("Summit Power: $395,004", AMBER),
@@ -231,15 +256,17 @@ def main() -> None:
             ("Agent Forecast Range:", WHITE),
             ("  • P10: 10d | P50: 14d | P90: 28d", AMBER),
             ("", WHITE),
-            ("Action: Expedite BEFORE PO!", RED),
+            ("Action: Expedite BEFORE PO release!", RED),
         ],
         AMBER,
     )
+    # Save preview PNG for visual QA
+    preview_path = Path("eval/tmp/preview_scene2.png")
+    preview_path.parent.mkdir(parents=True, exist_ok=True)
+    s2.save(str(preview_path))
     add_frames(writer, np.array(s2), 11.0)
 
-    # ------------------------------------------------------------------
-    # SCENE 3: INFOGRAPHIC ARCHITECTURE (8s)
-    # ------------------------------------------------------------------
+    # SCENE 3: INFOGRAPHIC ARCHITECTURE
     s3 = base_frame(
         "HOW OUR SYSTEM SOLVES IT",
         "3 Specialist Agents + Programmatic Zero-Hallucination Gates",
@@ -248,9 +275,7 @@ def main() -> None:
     paste_centered_image(s3, "assets/amber_procurement_infographic.jpg", 180, 1500, 780)
     add_frames(writer, np.array(s3), 8.0)
 
-    # ------------------------------------------------------------------
-    # SCENE 4: LIVE GEMINI 2.5 FLASH TERMINAL RUN (REAL CAPTURED OUTPUT)
-    # ------------------------------------------------------------------
+    # SCENE 4: LIVE GEMINI 2.5 FLASH TERMINAL RUN
     demo_blocks: list[tuple[list[tuple[str, tuple[int, int, int]]], str, float]] = [
         (
             [
@@ -365,9 +390,7 @@ def main() -> None:
             dur,
         )
 
-    # ------------------------------------------------------------------
-    # SCENE 5: BENCHMARK SCORECARD & 34/34 TESTS (9s)
-    # ------------------------------------------------------------------
+    # SCENE 5: BENCHMARK SCORECARD & 34/34 TESTS
     eval_lines: list[tuple[str, tuple[int, int, int]]] = [
         ("PS D:\\Dev Hackathon> python run.py eval", WHITE),
         ("==========================================================================", CYAN),
@@ -397,9 +420,7 @@ def main() -> None:
         9.0,
     )
 
-    # ------------------------------------------------------------------
-    # SCENE 6: CLOSING CARD (6s)
-    # ------------------------------------------------------------------
+    # SCENE 6: CLOSING CARD
     s6 = base_frame(
         "READY FOR KAYA AI AMBER",
         "github.com/Prasannaraj08/kaya-amber-subagents",
@@ -435,7 +456,7 @@ def main() -> None:
     add_frames(writer, np.array(s6), 6.0)
 
     writer.close()
-    print(f"Generated clear story-driven demo video: {out_path} ({out_path.stat().st_size} bytes)")
+    print(f"Generated polished demo video: {out_path} ({out_path.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
